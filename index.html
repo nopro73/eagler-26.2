@@ -1447,6 +1447,16 @@ var TeaVM=TeaVM||{};TeaVM.wasmGC=TeaVM.wasmGC||(()=>{let n=new Map;let e=null;le
 			}
 		})();
 	</script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  document.querySelectorAll("script[data-src]").forEach(function(s) {
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", s.getAttribute("data-src"), false);
+    xhr.send(null);
+    if (xhr.status === 200) s.textContent = xhr.responseText;
+  });
+});
+</script>
 </head>
 <body style="position:fixed;inset:0;margin:0;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden;background-color:black;">
 	<div id="loading_screen" style="margin:0px;position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483646;background-color:white;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;">
@@ -1461,16 +1471,7 @@ var TeaVM=TeaVM||{};TeaVM.wasmGC=TeaVM.wasmGC||(()=>{let n=new Map;let e=null;le
 		<div class="phone" aria-hidden="true"></div>
 		<div><strong>Rotate your device</strong>Eaglercraft requires landscape mode on phones.</div>
 	</div>
-<script>
-(function(){
-  const blobs = document.querySelectorAll("script[data-src]");
-  if (!blobs.length) return;
-  window.__blobsReady = Promise.all(Array.from(blobs).map(async s => {
-    const res = await fetch(s.getAttribute("data-src"));
-    s.textContent = await res.text();
-  }));
-})();
-</script>
+
 <script src="mods.js"></script>
 </body>
 </html>
