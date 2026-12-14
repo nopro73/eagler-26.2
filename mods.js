@@ -11,15 +11,16 @@
     let savedWaypoints = [];
 
     const hud = document.createElement('div');
-    hud.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:2147483647;font-family:monospace,sans-serif;color:#fff;user-select:none;';
+    hud.id = 'eagler-custom-hud';
+    hud.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:2147483647;font-family:monospace,sans-serif;color:#fff;user-select:none;';
     document.body.appendChild(hud);
 
     const sprintHud = document.createElement('div');
-    sprintHud.style.cssText = 'position:fixed;bottom:12px;left:12px;background:rgba(15,15,20,0.78);padding:6px 10px;border-radius:4px;border:1px solid rgba(255,255,255,0.25);font-size:12px;font-weight:bold;';
+    sprintHud.style.cssText = 'position:fixed;bottom:12px;left:12px;background:rgba(15,15,20,0.82);padding:6px 10px;border-radius:4px;border:1px solid rgba(255,255,255,0.3);font-size:12px;font-weight:bold;';
     hud.appendChild(sprintHud);
 
     const minimap = document.createElement('div');
-    minimap.style.cssText = 'position:fixed;top:12px;right:12px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(20,32,26,0.82) 0%,rgba(10,15,12,0.95) 100%);border:2px solid rgba(255,255,255,0.35);display:flex;align-items:center;justify-content:center;overflow:hidden;';
+    minimap.style.cssText = 'position:fixed;top:12px;right:12px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(20,32,26,0.85) 0%,rgba(10,15,12,0.96) 100%);border:2px solid rgba(255,255,255,0.4);display:flex;align-items:center;justify-content:center;overflow:hidden;';
     minimap.innerHTML = '<div style="position:absolute;top:3px;font-size:10px;color:#ff5252;font-weight:bold;">N</div><div style="width:100%;height:1px;background:rgba(255,255,255,0.15);position:absolute;"></div><div style="height:100%;width:1px;background:rgba(255,255,255,0.15);position:absolute;"></div><div style="width:6px;height:6px;background:#00e676;border-radius:50%;box-shadow:0 0 6px #00e676;"></div>';
     hud.appendChild(minimap);
 
@@ -66,8 +67,11 @@
       if (e.code === 'KeyW') { wPressed = false; if (sprintToggled) setGameSprint(false); }
     }, true);
 
+    // Keep HUD mounted even when Eaglercraft enters fullscreen mode
     setInterval(() => {
-      if (!document.body.contains(hud)) document.body.appendChild(hud);
+      const fs = document.fullscreenElement;
+      const host = (fs && fs.tagName !== 'CANVAS') ? fs : document.body;
+      if (hud.parentElement !== host) host.appendChild(hud);
       sprintHud.textContent = sprintToggled ? '[Sprinting (Toggled - R)]' : '[Sprint: Vanilla (Press R)]';
       sprintHud.style.color = sprintToggled ? '#00e676' : '#ccc';
     }, 250);
